@@ -1,14 +1,25 @@
 {
   "gdacs": {
+    "by_category": {
+      "disaster_climate": 100
+    },
+    "by_direction": {
+      "worsening": 100
+    },
     "cadence": "hourly",
-    "count": 0,
-    "error": "FetchError: HTTP 400 for https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP: {\"message\":\"Timeout expired.  The timeout period elapsed prior to obtaining a connection from the pool.  This may have occurred because all pooled connections were in use and max pool size was reached.\"}",
-    "finished_at": "2026-11-28T21:01:47Z",
+    "count": 100,
+    "error": null,
+    "finished_at": "2026-11-29T02:12:34Z",
     "kind": "events",
-    "last_success": "2026-11-28T13:10:37Z",
-    "ok": false,
-    "seconds": 122.7,
-    "skipped": null
+    "last_success": "2026-11-29T02:12:34Z",
+    "new": 25,
+    "newest": "2026-11-29T01:30:50Z",
+    "ok": true,
+    "oldest": "2026-10-07T01:00:00Z",
+    "seconds": 2.4,
+    "skipped": null,
+    "updated": 55,
+    "with_coords": 100
   },
   "gdelt": {
     "by_category": {
@@ -77,24 +88,24 @@
   },
   "usgs": {
     "by_category": {
-      "disaster_climate": 17
+      "disaster_climate": 19
     },
     "by_direction": {
-      "worsening": 17
+      "worsening": 19
     },
     "cadence": "hourly",
-    "count": 17,
+    "count": 19,
     "error": null,
-    "finished_at": "2026-11-28T20:59:44Z",
+    "finished_at": "2026-11-29T02:12:32Z",
     "kind": "events",
-    "last_success": "2026-11-28T20:59:44Z",
-    "new": 8,
-    "newest": "2026-11-28T20:20:34Z",
+    "last_success": "2026-11-29T02:12:32Z",
+    "new": 6,
+    "newest": "2026-11-29T01:30:50Z",
     "ok": true,
-    "oldest": "2026-11-27T21:47:28Z",
+    "oldest": "2026-11-28T02:25:05Z",
     "seconds": 0.1,
     "skipped": null,
-    "updated": 0,
-    "with_coords": 17
+    "updated": 3,
+    "with_coords": 19
   }
 }
