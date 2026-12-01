@@ -1,25 +1,14 @@
 {
   "gdacs": {
-    "by_category": {
-      "disaster_climate": 100
-    },
-    "by_direction": {
-      "worsening": 100
-    },
     "cadence": "hourly",
-    "count": 100,
-    "error": null,
-    "finished_at": "2026-12-01T02:26:49Z",
+    "count": 0,
+    "error": "FetchError: HTTP 400 for https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP: {\"message\":\"Value cannot be null. (Parameter 'logger')\"}",
+    "finished_at": "2026-12-01T21:26:51Z",
     "kind": "events",
     "last_success": "2026-12-01T02:26:49Z",
-    "new": 33,
-    "newest": "2026-12-01T01:31:58Z",
-    "ok": true,
-    "oldest": "2026-11-15T00:00:00Z",
-    "seconds": 22.6,
-    "skipped": null,
-    "updated": 38,
-    "with_coords": 100
+    "ok": false,
+    "seconds": 181.5,
+    "skipped": null
   },
   "gdelt": {
     "by_category": {
@@ -88,24 +77,24 @@
   },
   "usgs": {
     "by_category": {
-      "disaster_climate": 37
+      "disaster_climate": 11
     },
     "by_direction": {
-      "worsening": 37
+      "worsening": 11
     },
     "cadence": "hourly",
-    "count": 37,
+    "count": 11,
     "error": null,
-    "finished_at": "2026-12-01T02:26:27Z",
+    "finished_at": "2026-12-01T21:23:50Z",
     "kind": "events",
-    "last_success": "2026-12-01T02:26:27Z",
-    "new": 16,
-    "newest": "2026-12-01T01:31:58Z",
+    "last_success": "2026-12-01T21:23:50Z",
+    "new": 8,
+    "newest": "2026-12-01T15:59:41Z",
     "ok": true,
-    "oldest": "2026-11-30T02:48:30Z",
-    "seconds": 0.1,
+    "oldest": "2026-11-30T21:52:37Z",
+    "seconds": 0.0,
     "skipped": null,
-    "updated": 3,
-    "with_coords": 37
+    "updated": 2,
+    "with_coords": 11
   }
 }
