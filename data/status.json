@@ -23,49 +23,49 @@
   },
   "gdelt": {
     "by_category": {
-      "conflict_security": 98,
-      "culture_society": 9,
-      "economy_inequality": 48,
-      "human_rights": 74,
-      "politics_governance": 71
+      "conflict_security": 93,
+      "culture_society": 13,
+      "economy_inequality": 40,
+      "human_rights": 76,
+      "politics_governance": 78
     },
     "by_direction": {
       "improving": 119,
-      "turning_point": 2,
-      "worsening": 179
+      "turning_point": 4,
+      "worsening": 177
     },
     "cadence": "daily",
     "count": 300,
     "error": null,
-    "finished_at": "2026-12-01T18:02:42Z",
+    "finished_at": "2026-12-02T23:19:22Z",
     "kind": "events",
-    "last_success": "2026-12-01T18:02:42Z",
-    "new": 289,
-    "newest": "2026-12-01T00:00:00Z",
+    "last_success": "2026-12-02T23:19:22Z",
+    "new": 300,
+    "newest": "2026-12-02T00:00:00Z",
     "ok": true,
-    "oldest": "2026-11-30T00:00:00Z",
-    "seconds": 18.5,
+    "oldest": "2026-12-01T00:00:00Z",
+    "seconds": 3.7,
     "skipped": null,
     "stats": {
       "dropped_rows": {
-        "few_articles": 7617,
-        "no_location": 695,
-        "not_root": 55086,
-        "old_event": 90,
-        "other_code": 47099
+        "few_articles": 7566,
+        "no_location": 702,
+        "not_root": 52085,
+        "old_event": 102,
+        "other_code": 46773
       },
-      "kept_rows": 5142,
+      "kept_rows": 5473,
       "slices_missing": 0,
       "slices_ok": 96
     },
-    "updated": 11,
+    "updated": 0,
     "with_coords": 300
   },
   "reliefweb": {
     "cadence": "daily",
     "count": 0,
     "error": null,
-    "finished_at": "2026-12-01T18:02:42Z",
+    "finished_at": "2026-12-02T23:19:22Z",
     "kind": "events",
     "last_success": null,
     "ok": false,
