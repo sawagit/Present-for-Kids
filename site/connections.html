@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つながり / Connections · Present for Kids</title>
+<meta name="description" content="世界の危機がどうつながっているかを、根拠と確信度つきで示す図 / How world crises connect, with evidence and confidence">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="connections.css">
+</head>
+<body>
+<!-- 危機の相互関係(つながり)のページ。地図のページ(index.html)と同じ見出し・配色を使い、中身は connections.js が作る。
+     地図ライブラリは使わないので読み込まない(グラフは SVG を直接描く)。 -->
+<header class="top">
+  <div class="brand">
+    <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#7cc4f2" stroke="#2a78d6" stroke-width="1.5"/>
+      <path d="M9 9c3-1 5 1 6 3s-1 4-3 4-3 2-2 4-2 2-3 0-2-5-1-7 1-3 3-4z" fill="#8fd07a"/>
+      <path d="M19 7c2 0 5 2 6 5s-1 3-3 3-2 2-1 4-1 4-3 4-2-3-1-5-2-3-1-5 1-6 3-6z" fill="#8fd07a"/>
+    </svg>Present for Kids</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+  </div>
+  <div class="top-actions">
+    <nav class="views" aria-label="views">
+      <a href="./" data-i18n="navMap"></a>
+      <a href="connections.html" aria-current="page" data-i18n="navLinks"></a>
+    </nav>
+    <!-- 説明ページ(about.html)への案内。地図のページと同じ位置に置く -->
+    <a class="nav-btn" href="about.html" data-i18n="aboutLink"></a>
+    <button type="button" class="theme-btn" id="theme-btn"></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="cx-layout">
+  <section class="cx-intro">
+    <h2 data-i18n="title"></h2>
+    <p data-i18n="intro"></p>
+    <p class="cx-caution" data-i18n="caution"></p>
+  </section>
+
+  <section class="cx-graph-wrap" aria-label="graph">
+    <div class="cx-controls">
+      <fieldset class="filters">
+        <legend data-i18n="confidence"></legend>
+        <div id="conf-filters" class="chips"></div>
+      </fieldset>
+      <label class="cx-region"><span data-i18n="region"></span>
+        <select id="region"></select>
+      </label>
+    </div>
+    <div id="graph" class="cx-graph"></div>
+    <p class="hint" data-i18n="graphHint"></p>
+  </section>
+
+  <aside class="panel cx-panel">
+    <div class="list-head">
+      <h2 id="list-title"></h2>
+      <button type="button" class="cx-clear" id="clear" hidden data-i18n="showAll"></button>
+    </div>
+    <ol class="cx-list" id="link-list"></ol>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p data-i18n="method"></p>
+  <p class="credits" id="updated"></p>
+</footer>
+
+<script src="connections.js"></script>
+</body>
+</html>

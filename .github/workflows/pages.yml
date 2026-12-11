@@ -16,8 +16,9 @@ on:
     # データ以外で、サイトの見た目や組み立てに関わるファイルが変わったときだけ動かす
     paths: ["site/**", "scripts/build_site.py", ".github/workflows/pages.yml"]
   workflow_run:
-    workflows: [collect]
-    # 収集が一部失敗(赤)でも、取れたデータは保存されているので公開する
+    workflows: [collect, ai-links, ai-approve]
+    # 収集が一部失敗(赤)でも、取れたデータは保存されているので公開する。
+    # ai-links / ai-approve(AI のつながり案と承認)のコミットも同じ理由でここから公開する
     types: [completed]
   workflow_dispatch:
 

@@ -1,0 +1,63 @@
+# 承認用 Issue(ラベル ai-links)のチェックを data/ai/ に反映する。
+#
+# - チェックを付けた/外した(Issue の編集)→ チェック済みを承認、外したものは未確認に戻す
+# - Issue を閉じた → チェックのないものを却下として記録
+# - 承認済みだけを data/ai/links.json に書き出してコミットし、サイトに反映する(pages.yml が続けて動く)
+#
+# 安全のため、リポジトリの持ち主(やすさん)が操作したときだけ動く。
+# ほかの人が Issue を編集しても承認にはならない。
+name: ai-approve
+
+on:
+  issues:
+    types: [edited, closed, reopened]
+
+permissions:
+  contents: write
+
+# ai-links と同時に data/ai/ を書き換えないよう、同じグループで順番に動かす。
+# チェックを続けて付けたときは、待っている実行が最新の状態のものに置き換わる。
+concurrency:
+  group: ai-data
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'ai-links') &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply ticks
+        env:
+          # Issue の本文は外から書ける文字列なので、シェルのコマンドに直接埋め込まず、環境変数経由でファイルに書く
+          BODY: ${{ github.event.issue.body }}
+          STATE: ${{ github.event.issue.state }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          if [ "$STATE" = "closed" ]; then
+            python -m collector.ai_links approve --body "$RUNNER_TEMP/body.md" --closed
+          else
+            python -m collector.ai_links approve --body "$RUNNER_TEMP/body.md"
+          fi
+      - name: Commit data/ai
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai
+          if git diff --cached --quiet; then
+            echo "no changes"; exit 0
+          fi
+          git commit -m "ai: review issue #${{ github.event.issue.number }}"
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

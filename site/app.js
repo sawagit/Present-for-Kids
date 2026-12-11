@@ -130,6 +130,7 @@
       ago: (m) => (m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`),
       articles: (n) => `報道 ${n} 件`, total: '合計',
       toDark: '🌙 暗い表示', toLight: '☀️ 明るい表示',
+      navMap: '地図とタイムライン', navLinks: 'つながり',
       aboutLink: '❓ このサイトについて',
     },
     en: {
@@ -154,6 +155,7 @@
       ago: (m) => (m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`),
       articles: (n) => `${n} articles`, total: 'Total',
       toDark: '🌙 Dark', toLight: '☀️ Light',
+      navMap: 'Map & timeline', navLinks: 'Connections',
       aboutLink: '❓ About',
     },
   };
