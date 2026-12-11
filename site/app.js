@@ -47,6 +47,24 @@
     drought: { ja: '干ばつ', en: 'Drought' },
     wildfire: { ja: '山火事', en: 'Wildfire' },
     tsunami: { ja: '津波', en: 'Tsunami' },
+    // IFRC GO の種別(collector/sources/ifrc.py が dtype 名から作る)と WHO の感染症報告。
+    epidemic: { ja: '感染症の流行', en: 'Epidemic' },
+    biological_emergency: { ja: '生物学的緊急事態', en: 'Biological emergency' },
+    disease_outbreak: { ja: '感染症の発生(WHO 報告)', en: 'Disease outbreak (WHO)' },
+    population_movement: { ja: '人の移動・避難', en: 'Population movement' },
+    complex_emergency: { ja: '複合的な人道危機', en: 'Complex emergency' },
+    civil_unrest: { ja: '社会不安', en: 'Civil unrest' },
+    food_insecurity: { ja: '食料不安', en: 'Food insecurity' },
+    cyclone: { ja: '台風・サイクロン', en: 'Cyclone' },
+    pluvial_flash_flood: { ja: '大雨・鉄砲水', en: 'Flash flood' },
+    storm_surge: { ja: '高潮', en: 'Storm surge' },
+    landslide: { ja: '土砂災害', en: 'Landslide' },
+    volcanic_eruption: { ja: '噴火', en: 'Volcanic eruption' },
+    fire: { ja: '火災', en: 'Fire' },
+    cold_wave: { ja: '寒波', en: 'Cold wave' },
+    heat_wave: { ja: '熱波', en: 'Heat wave' },
+    transport_accident: { ja: '交通事故', en: 'Transport accident' },
+    other: { ja: 'その他の緊急事態', en: 'Other emergency' },
   };
   // GDELT の見出しは「英語ラベル: 主体名 (場所)」の形(collector/sources/gdelt.py が付けている)。
   // 先頭の英語ラベルを日本語に置き換えて表示する。ラベルが増えたらここにも追加する(未登録なら英語のまま出る)。
