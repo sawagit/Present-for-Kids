@@ -190,7 +190,8 @@ h2 { font-size: 15px; font-weight: 600; }
   .top { padding: 10px 16px; flex-wrap: wrap; }
   .brand { flex: 1 1 100%; }
   .brand h1 { font-size: 20px; }
-  .top-actions { flex: 1 1 100%; justify-content: flex-end; }
+  /* ボタンが4つ並ぶと幅 360px ほどの小さなスマホでははみ出すので、入りきらないときは折り返す */
+  .top-actions { flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; }
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 58vh auto auto;
