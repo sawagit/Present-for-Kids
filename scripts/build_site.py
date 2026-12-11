@@ -55,9 +55,16 @@ def build(site_dir: Path, data_dir: Path, out_dir: Path) -> dict:
         shutil.rmtree(out_dir)
     shutil.copytree(site_dir, out_dir)
     out_data = out_dir / "data"
-    # .gitkeep(空フォルダを Git に残すための目印)は公開不要なので除く
+    # .gitkeep(空フォルダを Git に残すための目印)は公開不要なので除く。
+    # data/ai/ のうち、承認前の AI のリンク案(proposals.json)と処理の記録(state.json)はサイトに載せない。
+    # サイトに出すのは承認済みの links.json だけ(公開前に人が確かめる決まりのため)。
+    def ignore(folder, names):
+        skip = {".gitkeep"}
+        if Path(folder).name == "ai":
+            skip |= {"proposals.json", "state.json"}
+        return [n for n in names if n in skip]
     if data_dir.is_dir():
-        shutil.copytree(data_dir, out_data, ignore=shutil.ignore_patterns(".gitkeep"))
+        shutil.copytree(data_dir, out_data, ignore=ignore)
     else:
         out_data.mkdir()
     manifest = build_manifest(data_dir)

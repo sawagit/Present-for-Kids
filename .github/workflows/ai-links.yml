@@ -1,0 +1,98 @@
+# AI(Claude Haiku 5.5)に危機どうしの因果リンクの「案」を作らせ、承認用の Issue を立てる。
+#
+# 流れ:
+#   1. fetch : 前回送ったバッチが終わっていれば答えを取り込み、data/ai/proposals.json に
+#              「未確認」として保存。新しいリンク案があれば、チェックボックス付きの Issue を立てる。
+#   2. submit: まだ聞いていない候補(data/analysis/link_candidates.json)を最大 30 件、
+#              Message Batch(通常の半額)で送る。送信は 1 日 1 回まで(--min-hours 20)。
+#   3. data/ai/ をコミットする。
+# やすさんが Issue でチェックを付けると ai-approve.yml が動き、承認したものだけがサイトに出る。
+#
+# 必要な設定: Settings > Secrets and variables > Actions に ANTHROPIC_API_KEY を登録する。
+# 未登録の間は何もせずに終わる(赤くならない)。
+# 費用の目安: 1 日 30 件 × 約 0.1 円 = 月 100 円未満。月 1,200 件で自動的に止まる(collector/ai_links.py の MONTHLY_CAP)。
+name: ai-links
+
+on:
+  schedule:
+    # 時刻は UTC。日次の収集(01:40)で候補が作り直された後に送り、バッチは通常 1 時間以内に終わるので、
+    # 6 時間おきに答えを取りに行く。送信は 1 日 1 回だけ(2 回目以降は submit が何もしない)。
+    - cron: "10 4,10,16,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # data/ai/ をコミットするため
+  issues: write     # 承認用の Issue を立てるため
+
+# ai-approve と同時に data/ai/ を書き換えないよう、同じグループで順番に動かす
+concurrency:
+  group: ai-data
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Check API key
+        id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "ANTHROPIC_API_KEY is not set; skipping (see the comment at the top of this file)"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      # Claude の公式 SDK。メジャー版が変わると書き方が変わりうるので 2.x に固定する
+      - name: Install SDK
+        if: steps.key.outputs.ok == 'true'
+        run: pip install "anthropic>=2.20,<3"
+
+      - name: Fetch finished batch
+        if: steps.key.outputs.ok == 'true'
+        run: python -m collector.ai_links fetch --issue-out "$RUNNER_TEMP/issues"
+
+      - name: Submit new candidates
+        if: steps.key.outputs.ok == 'true'
+        run: python -m collector.ai_links submit
+
+      - name: Commit data/ai
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai
+          if git diff --cached --quiet; then
+            echo "no changes"; exit 0
+          fi
+          git commit -m "ai: link proposals $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 収集のコミットと重なったら、取り込み直して最大 4 回やり直す
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+
+      # 新しいリンク案があれば、承認用の Issue を立てる(コミットの後にするのは、
+      # Issue でチェックを付けたときに proposals.json にそのリンク案が必ずあるようにするため)
+      - name: Open review issues
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "$RUNNER_TEMP/issues" ] || { echo "no new proposals"; exit 0; }
+          gh label create ai-links --color 7cc4f2 --description "AI のつながり案の確認" --force
+          for f in "$RUNNER_TEMP"/issues/issue-*.md; do
+            gh issue create --title "AI のつながり案の確認 $(date -u +%Y-%m-%d)" --label ai-links --assignee "${{ github.repository_owner }}" --body-file "$f"
+          done

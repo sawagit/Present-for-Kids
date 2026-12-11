@@ -33,6 +33,9 @@ data/
   status.json                         # ソースごとの最終実行結果
   analysis/country_weeks.json         # 国 × 週 × 分野の集計(地図の色分け・タイムライン用)
   analysis/link_candidates.json       # 同じ国・同じ週に複数分野の危機が重なった「つながり候補」
+  ai/proposals.json                   # AI が出した因果リンクの案と、その状態(未確認/承認/却下)。サイトには載せない
+  ai/links.json                       # 人が承認した因果リンクだけ。サイトの「つながり」ページが読む
+  ai/state.json                       # 処理中のバッチ、問い合わせ済みの候補、月ごとの利用回数
 ```
 
 `analysis/` は収集のたびに作り直します。つながり候補は「同じ場所・同じ時期に起きた」というだけで、因果を意味しません。AI 段階が根拠つきの因果リンク案を出し、人が承認してから公開します。USGS と GDACS が同じ地震を報じた場合は 1 件として数えます(`same_event`)。
@@ -63,6 +66,20 @@ python -m http.server -d _site 8000        # http://localhost:8000
 
 `.github/workflows/pages.yml` が収集のたびに GitHub Pages へ公開します。初回だけ Settings > Pages の Source を「GitHub Actions」にしてください。
 `.github/workflows/pages.yml` publishes to GitHub Pages after every collection run. One-time setup: Settings > Pages > Source: "GitHub Actions".
+
+## つながり(因果リンク)/ Connections (AI stage)
+
+`site/connections.html` は 8 つの分野を円に並べ、「ある分野の出来事が別の分野にどう影響したか」を矢印で示します。各リンクには仕組みの説明(日英)、ほかに影響していそうな要因、根拠の出来事(出典リンク)、確信度(高/中/低、低は既定で非表示)が付きます。
+
+1. `.github/workflows/ai-links.yml` が毎日、つながり候補のうち一次情報(USGS・GDACS・IFRC・WHO)を含むものを最大 30 件、Claude Haiku 5.5 に Message Batch(半額)で送ります(`collector/ai_links.py`)。答えは JSON スキーマで形を固定し、根拠は入力にある出来事 ID だけ、一次情報の根拠が 1 件以上、原因側・結果側の両方に根拠があるものだけを残します。
+2. 新しいリンク案は、ラベル `ai-links` の Issue にチェックボックスとして並びます。持ち主がチェックを付けると `ai-approve.yml` が `data/ai/links.json` に反映し、サイトに出ます(外すと非公開に戻り、Issue を閉じるとチェックのないものは却下として記録)。
+3. 費用の目安は月 100 円未満。月 1,200 件で自動的に止まります。`ANTHROPIC_API_KEY` を Actions の Secret に登録するまでは何もしません。
+
+`site/connections.html` draws the eight categories on a circle with arrows for approved cause-effect links (mechanism in Japanese and English, other contributing factors, supporting events with source links, confidence; low confidence hidden by default). Links are proposed daily by Claude Haiku 5.5 through the Message Batches API and published only after the owner ticks them in a GitHub issue.
+
+```sh
+python -m collector.ai_links submit --dry-run --limit 3   # AI に送る質問を表示するだけ(API キー不要)
+```
 
 ## 動かし方 / Running locally
 

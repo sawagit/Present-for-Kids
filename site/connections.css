@@ -1,0 +1,71 @@
+/* つながりのページ(connections.html)だけで使う見た目。
+   色・角丸・影などは style.css の役割名(--surface-1 など)と分野の色(--c1〜--c8)をそのまま使い、
+   地図のページと同じ雰囲気・同じテーマ切り替えになるようにしている。 */
+
+/* 配置(PC): 上に説明、左にグラフ、右に一覧 */
+.cx-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: "intro intro" "graph panel";
+  gap: 12px; padding: 12px 20px;
+}
+.cx-intro { grid-area: intro; max-width: 920px; }
+.cx-intro h2 { font-size: 20px; margin-bottom: 4px; }
+.cx-intro p { margin: 4px 0; color: var(--text-secondary); }
+/* 注意書き: 警告色ではなく、柔らかい枠で「考え方」として伝える */
+.cx-caution { border-left: 4px solid var(--accent); background: var(--surface-1); padding: 6px 12px; border-radius: 0 10px 10px 0; font-size: 13.5px; }
+
+.cx-graph-wrap {
+  grid-area: graph; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px 4px; min-width: 0;
+}
+.cx-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-end; }
+.cx-region { display: flex; flex-direction: column; font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+.cx-region select {
+  font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; margin-top: 4px;
+}
+.cx-graph svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.cx-edge { cursor: pointer; transition: opacity 0.15s; }
+.cx-edge path { opacity: 0.78; }
+.cx-edge:hover path, .cx-edge:focus-visible path, .cx-edge.on path { opacity: 1; }
+.cx-edge.dim { opacity: 0.15; }
+.cx-edge:focus { outline: none; }
+.cx-node { cursor: pointer; }
+.cx-node circle { stroke: var(--surface-1); stroke-width: 3; transition: opacity 0.15s; }
+.cx-node.on circle, .cx-node:focus-visible circle { stroke: var(--text-primary); }
+.cx-node:focus { outline: none; }
+/* つながりのない分野は輪郭だけ薄く(分野自体はいつも見えるようにして、全体の地図として読めるようにする) */
+.cx-node.none circle { opacity: 0.3; }
+.cx-node.dim { opacity: 0.35; }
+.cx-num { fill: #fff; font-size: 17px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+/* 文字の大きさは SVG の座標での値。スマホでは図全体が縮むので、小さくなりすぎないよう大きめにしてある */
+.cx-label { fill: var(--text-primary); font-size: 19px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; }
+
+.cx-panel { grid-area: panel; max-height: calc(70vh + 140px); }
+.cx-clear { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 1px 10px; font-size: 12.5px; cursor: pointer; }
+.cx-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.cx-item { border-bottom: 1px solid var(--border); padding: 10px 2px; }
+.cx-where { font-size: 12.5px; color: var(--text-muted); }
+.cx-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; font-size: 14px; margin: 2px 0 4px; }
+.cx-cat { display: inline-flex; align-items: center; gap: 5px; }
+.cx-arrow { color: var(--text-muted); }
+.cx-mech, .cx-other { margin: 4px 0; font-size: 13.5px; }
+.cx-other { color: var(--text-secondary); font-size: 13px; }
+.cx-ev summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
+.cx-ev ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12.5px; color: var(--text-secondary); }
+.cx-ev li { display: grid; grid-template-columns: 12px 1fr; gap: 6px; padding: 3px 0; }
+.cx-ev .dot { width: 8px; height: 8px; margin-top: 6px; }
+.cx-ev a { color: var(--accent); }
+.cx-empty { color: var(--text-secondary); font-size: 13.5px; padding: 16px 4px; }
+
+/* 確信度の目印。色だけに頼らず「高/中/低」の文字を必ず添える。低は点線の枠にして「弱い」ことを形でも示す */
+.conf-badge { display: inline-block; border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--accent); color: var(--accent); }
+.conf-medium { border-color: var(--text-secondary); color: var(--text-secondary); }
+.conf-low { border-style: dashed; border-color: var(--text-muted); color: var(--text-muted); }
+.conf-chip { padding-left: 4px; }
+
+/* スマホ・狭い画面: 説明 → グラフ → 一覧の順に縦に並べる */
+@media (max-width: 900px) {
+  .cx-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "graph" "panel"; padding: 10px 16px; }
+  .cx-panel { max-height: none; }
+  .cx-list { max-height: 70vh; }
+}
