@@ -1,13 +1,13 @@
 # Scheduled collection. Commits the refreshed JSON under data/ to main.
 #   hourly : usgs, gdacs          (disasters change fast)
-#   daily  : gdelt (96 x 15 min), reliefweb
+#   daily  : gdelt (96 x 15 min), ifrc, who
 #   weekly : unhcr                (annual statistics)
 # If any source fails, the run still saves the others, then turns red so
 # GitHub emails the repository owner.
 #
 # 定期収集。取得した JSON を data/ に保存して main にコミットする。
 #   毎時: usgs, gdacs(災害は状況の変化が速いため)
-#   日次: gdelt(15 分ファイル × 96 = 24 時間分)、reliefweb(報道・レポートは日単位で十分)
+#   日次: gdelt(15 分ファイル × 96 = 24 時間分)、ifrc・who(緊急事態や感染症の公式報告は日単位で十分)
 #   週次: unhcr(年次の統計なので頻繁に取る意味がない)
 # どれかのソースが失敗しても他は保存し、そのうえで実行を赤くして持ち主にメールを送る。
 name: collect
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       sources:
-        description: "comma separated (usgs,gdacs,gdelt,reliefweb,unhcr)"
+        description: "comma separated (usgs,gdacs,gdelt,ifrc,who,unhcr)"
         required: true
         default: "usgs,gdacs"
 
@@ -61,8 +61,6 @@ jobs:
       - name: Collect
         id: collect
         continue-on-error: true
-        env:
-          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
         run: python -m collector.run ${{ steps.pick.outputs.args }} --out data --strict
 
       - name: Commit data

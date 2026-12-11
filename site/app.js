@@ -69,7 +69,8 @@
     usgs: { name: 'USGS', url: 'https://earthquake.usgs.gov/' },
     gdacs: { name: 'GDACS', url: 'https://www.gdacs.org/' },
     gdelt: { name: 'GDELT', url: 'https://www.gdeltproject.org/' },
-    reliefweb: { name: 'ReliefWeb', url: 'https://reliefweb.int/' },
+    ifrc: { name: 'IFRC GO', url: 'https://go.ifrc.org/' },
+    who: { name: 'WHO', url: 'https://www.who.int/emergencies/disease-outbreak-news' },
     unhcr: { name: 'UNHCR', url: 'https://www.unhcr.org/refugee-statistics/' },
   };
   // 情報の確からしさ(収集側の confidence)。low は報道からの機械抽出で誤りを含みうるため、地図では輪郭だけの点にする。
@@ -394,7 +395,7 @@
   }
 
   // フッターの取得状況: ソースごとに最後に取得できた時刻。
-  // ReliefWeb のように準備中(skipped)のものは「準備中」、失敗中のものは「取得失敗」と出す。
+  // API キー待ちなどで準備中(skipped)のものは「準備中」、失敗中のものは「取得失敗」と出す。
   function renderStatus() {
     const el = $('status');
     if (!status) { el.innerHTML = ''; return; }

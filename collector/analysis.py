@@ -57,7 +57,7 @@ SAME_QUAKE_KM = 100
 # USGS と GDACS で震源の推定が数十 km ずれることがあるので、少し広めにしてある。
 # Prefer authoritative sources when two describe the same event.
 # 同じ出来事を複数のソースが報じたとき、どちらを残すかの優先順(数字が小さいほど優先)。
-SOURCE_RANK = {"usgs": 0, "gdacs": 1, "reliefweb": 2, "gdelt": 3}
+SOURCE_RANK = {"usgs": 0, "gdacs": 1, "ifrc": 2, "who": 2, "gdelt": 3}
 SEV_RANK = {lvl: i for i, lvl in enumerate(SEVERITY_LEVELS)}
 
 

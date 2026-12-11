@@ -17,7 +17,8 @@ Phase 0: the collection pipeline. No server, no database: GitHub Actions fetches
 | [USGS](https://earthquake.usgs.gov/earthquakes/feed/) | M4.5 以上の地震 / earthquakes M4.5+ | hourly | events | public domain |
 | [GDACS](https://www.gdacs.org/) | 災害アラート(台風・洪水・火山・干ばつ・山火事) / disaster alerts | hourly | events | free, attribution |
 | [GDELT 2.0](https://www.gdeltproject.org/) | 報道から機械抽出した紛争・抗議・支援・停戦 / news-coded events incl. aid and ceasefires | daily | events | free, attribution |
-| [ReliefWeb](https://reliefweb.int/) | 人道危機レポート(タイトルとリンクのみ) / humanitarian reports (title + link only) | daily | events | per publisher |
+| [IFRC GO](https://go.ifrc.org/) | 赤十字が対応する緊急事態(感染症・人の移動・社会不安・食料不安・災害) / Red Cross emergencies incl. epidemics, population movement, unrest, food insecurity | daily | events | free, attribution |
+| [WHO DON](https://www.who.int/emergencies/disease-outbreak-news) | WHO の疾病アウトブレイクニュース(題名とリンク) / WHO Disease Outbreak News (title + link) | daily | events | free, attribution |
 | [UNHCR](https://www.unhcr.org/refugee-statistics/) | 出身国別の難民・避難民数 / displaced people by origin | weekly | indicators | free, attribution |
 
 記事や報告書の本文は保存しません。メタデータとリンクだけを持ちます。座標は約 1 km に丸めます。
@@ -78,5 +79,5 @@ python -m collector.run --cadence hourly        # usgs + gdacs を data/ に保�
 - `.github/workflows/ci.yml`: プッシュと PR ごとにテストと全ソースの取得検証 / tests + live fetch check on every push and PR
 - `.github/workflows/collect.yml`: 毎時・日次・週次で収集し `data/` をコミット。失敗したソースがあると実行が赤くなり、GitHub からメールが届きます / scheduled collection; a failed source turns the run red and GitHub emails the owner
 
-ReliefWeb の API は承認済みの `appname` が必要です([申請フォーム](https://apidoc.reliefweb.int/parameters#appname))。承認されたらリポジトリの Secrets に `RELIEFWEB_APPNAME` として登録してください。それまで ReliefWeb は「skipped」として飛ばし、失敗扱いにはしません(公開サイトや RSS は自動アクセスを遮断しているため使いません)。
-ReliefWeb's API needs an approved `appname`; store it as the `RELIEFWEB_APPNAME` secret. Until then the source is skipped, not failed (the public site and RSS block automated clients).
+ReliefWeb は API に組織メールでの承認が必要なため 2026-12 に採用をやめ、IFRC GO と WHO DON で置き換えました(どちらも登録不要)。
+ReliefWeb was dropped in 2026-12 (its API needs an approved organisational appname); IFRC GO and WHO DON replace it and need no key.
