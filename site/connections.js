@@ -47,7 +47,7 @@
   const T = {
     ja: {
       tagline: '未来の子供たちのために、世界でいま起きていることを俯瞰する',
-      navMap: '地図とタイムライン', navLinks: 'つながり',
+      navMap: '地図とタイムライン', navLinks: 'つながり', aboutLink: '❓ このサイトについて',
       title: '危機はどうつながっているの？',
       intro: 'ある場所で起きたことが、別の問題のきっかけになることがあります。たとえば大きな地震で家を失った人が避難所に集まると、病気が広がりやすくなります。この図は、同じ国・同じ週に起きた出来事のあいだに、そうした「つながり」がありそうなものを矢印で示しています。',
       caution: '同じ時期に起きたことが、いつも原因と結果とは限りません。ここにあるのは AI が根拠の出来事を示して提案し、人が確かめたものだけです。一つの出来事には、たいてい複数の原因があります。',
@@ -71,7 +71,7 @@
     },
     en: {
       tagline: 'Seeing what is happening in the world, for the children of the future',
-      navMap: 'Map & timeline', navLinks: 'Connections',
+      navMap: 'Map & timeline', navLinks: 'Connections', aboutLink: '❓ About',
       title: 'How do crises connect?',
       intro: 'Something that happens in one place can set off a different problem. For example, when a big earthquake destroys homes and people crowd into shelters, illness can spread more easily. This chart draws an arrow where events in the same country and week seem to be connected in that way.',
       caution: 'Things that happen at the same time are not always cause and effect. Every connection here was proposed by AI with the events it is based on, and checked by a person. Most events have more than one cause.',

@@ -118,7 +118,7 @@
       r1: '24時間', r7: '7日', r30: '30日', rAll: 'すべて',
       timelineHint: 'グラフをドラッグすると期間を選べます。1日をクリックするとその日だけを表示します。',
       about: 'このサイトは「未来の子供たちを幸せにするための理解を得ること」を目指しています。危機だけでなく改善の兆しも同じ重さで集めています。いまは公開データを自動で集めて並べる段階で、日本語の要約や、危機どうしのつながりの分析はこれから加えていきます。',
-      credits: 'データ: <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a>、<a href="https://www.gdacs.org/" rel="noopener">GDACS</a>、<a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a>、<a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a>。地図: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>、<a href="https://maplibre.org/" rel="noopener">MapLibre</a>。記事の本文は保存せず、見出しとリンクだけを載せています。',
+      credits: 'データ: <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a>、<a href="https://www.gdacs.org/" rel="noopener">GDACS</a>、<a href="https://go.ifrc.org/" rel="noopener">IFRC GO</a>、<a href="https://www.who.int/emergencies/disease-outbreak-news" rel="noopener">WHO</a>、<a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a>、<a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a>。地図: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>、<a href="https://maplibre.org/" rel="noopener">MapLibre</a>。記事の本文は保存せず、見出しとリンクだけを載せています。データの限界は<a href="about.html#ja-limits">このサイトについて</a>をご覧ください。',
       count: '件', period: '期間', items: (n) => `${n.toLocaleString()} 件`,
       more: (n) => `ほか ${n.toLocaleString()} 件。期間や分野を絞ると表示されます。`,
       popupMore: (n) => `ほか ${n} 件（地図を拡大すると分かれます）`,
@@ -131,6 +131,7 @@
       articles: (n) => `報道 ${n} 件`, total: '合計',
       toDark: '🌙 暗い表示', toLight: '☀️ 明るい表示',
       navMap: '地図とタイムライン', navLinks: 'つながり',
+      aboutLink: '❓ このサイトについて',
     },
     en: {
       tagline: 'Seeing what is happening in the world, for the children of the future',
@@ -142,7 +143,7 @@
       r1: '24 h', r7: '7 days', r30: '30 days', rAll: 'All',
       timelineHint: 'Drag across the chart to pick a period. Click a day to show only that day.',
       about: 'This site aims at “understanding that helps make the future better for children.” It collects signs of improvement with the same weight as crises. Right now it gathers and shows open data automatically; Japanese summaries and analysis of how crises connect come next.',
-      credits: 'Data: <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a>, <a href="https://www.gdacs.org/" rel="noopener">GDACS</a>, <a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a>, <a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a>. Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>, <a href="https://maplibre.org/" rel="noopener">MapLibre</a>. We never store article text, only headlines and links.',
+      credits: 'Data: <a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a>, <a href="https://www.gdacs.org/" rel="noopener">GDACS</a>, <a href="https://go.ifrc.org/" rel="noopener">IFRC GO</a>, <a href="https://www.who.int/emergencies/disease-outbreak-news" rel="noopener">WHO</a>, <a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a>, <a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a>. Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>, <a href="https://maplibre.org/" rel="noopener">MapLibre</a>. We never store article text, only headlines and links. See <a href="about.html#en-limits">About</a> for what the data cannot tell you.',
       count: 'events', period: 'Period', items: (n) => `${n.toLocaleString()} events`,
       more: (n) => `${n.toLocaleString()} more. Narrow the period or categories to see them.`,
       popupMore: (n) => `${n} more here (zoom in to separate)`,
@@ -155,6 +156,7 @@
       articles: (n) => `${n} articles`, total: 'Total',
       toDark: '🌙 Dark', toLight: '☀️ Light',
       navMap: 'Map & timeline', navLinks: 'Connections',
+      aboutLink: '❓ About',
     },
   };
 

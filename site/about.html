@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて / About ─ Present for Kids</title>
+<meta name="description" content="Present for Kids が何のサイトで、どう見ればよいか、データの出どころと限界をやさしく説明します / What this site is, how to read it, where the data comes from and what it cannot tell you">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="about-page">
+<!-- 説明ページ。地図のページ(index.html)と同じ見出し・同じ色(style.css)を使う。
+     日本語と英語の本文を両方この HTML に書き、lang 属性の付いた区画を about.js が出し分ける。
+     文言を app.js の辞書に入れず HTML に直接書いた理由: 説明は長い文章なので、HTML のほうが読みやすく直しやすいため。
+     JavaScript が動かない環境では両方の言語がそのまま並んで表示される(内容は読める)。 -->
+<header class="top">
+  <div class="brand">
+    <h1><a class="home-link" href="./">
+      <!-- 地図ページと同じ小さな地球のマーク(飾りなので読み上げ対象外) -->
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="#7cc4f2" stroke="#2a78d6" stroke-width="1.5"/>
+        <path d="M9 9c3-1 5 1 6 3s-1 4-3 4-3 2-2 4-2 2-3 0-2-5-1-7 1-3 3-4z" fill="#8fd07a"/>
+        <path d="M19 7c2 0 5 2 6 5s-1 3-3 3-2 2-1 4-1 4-3 4-2-3-1-5-2-3-1-5 1-6 3-6z" fill="#8fd07a"/>
+      </svg>Present for Kids</a></h1>
+    <p class="tagline"><span lang="ja">このサイトについて</span><span lang="en">About this site</span></p>
+  </div>
+  <div class="top-actions">
+    <a class="nav-btn" href="./"><span lang="ja">🗺️ 地図を見る</span><span lang="en">🗺️ Open the map</span></a>
+    <button type="button" class="theme-btn" id="theme-btn"></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="about">
+
+<!-- ===================== 日本語 ===================== -->
+<article lang="ja">
+  <nav class="toc" aria-label="もくじ">
+    <a href="#ja-what">なにのサイト？</a>
+    <a href="#ja-how">見かた</a>
+    <a href="#ja-links">つながり</a>
+    <a href="#ja-data">データの出どころ</a>
+    <a href="#ja-limits">わからないこと</a>
+    <a href="#ja-feel">こわくなったら</a>
+  </nav>
+
+  <section id="ja-what" class="card">
+    <h2>🌏 なにのサイト？</h2>
+    <p class="lead">世界のあちこちで、いま起きていることを、ひとつの地図にあつめて見わたすサイトです。</p>
+    <p>地震や大雨、争いごと、病気の広がり、くらしの苦しさ、人の権利、AI のような新しい技術。ニュースではばらばらに聞こえる出来事も、じつはどこかでつながっています。たとえば、大雨で畑がだめになると食べものが高くなり、くらしに困る人がふえ、住む場所をはなれる人が出ることがあります。</p>
+    <p>このサイトの目的は、<strong>未来の子どもたちが幸せにくらせるように、世界のいまを「わかる」こと</strong>です。こわがらせるためではありません。だから、悪くなったことだけでなく、<strong>よくなっていること(改善の兆し)も同じ重さで</strong>あつめています。</p>
+    <div class="note">
+      <h3>名前のひみつ</h3>
+      <p>「Present for Kids」の <em>present</em> には、「いま」と「おくりもの」の2つの意味があります。<br>世界の<strong>いま</strong>を知ることが、未来の子どもたちへの<strong>おくりもの</strong>になる。そんな願いをこめています。</p>
+    </div>
+  </section>
+
+  <section id="ja-how" class="card">
+    <h2>🔍 見かた</h2>
+    <ol class="steps">
+      <li><strong>地図の点</strong>が、出来事が起きた場所です。点が大きいほど、規模が大きい出来事です。点をおすと、くわしい説明と、もとの記事へのリンクが出ます。</li>
+      <li><strong>点の色</strong>は「分野」をあらわします。
+        <ul class="legend">
+          <li><i style="background:var(--c1)"></i>災害・気候</li>
+          <li><i style="background:var(--c2)"></i>紛争・安全保障</li>
+          <li><i style="background:var(--c3)"></i>経済・格差</li>
+          <li><i style="background:var(--c4)"></i>政治・ガバナンス</li>
+          <li><i style="background:var(--c5)"></i>公衆衛生</li>
+          <li><i style="background:var(--c6)"></i>文化・社会</li>
+          <li><i style="background:var(--c7)"></i>AI・技術</li>
+          <li><i style="background:var(--c8)"></i>人権</li>
+        </ul>
+        右がわのボタンで、見たい分野だけにしぼれます。
+      </li>
+      <li><strong>向き</strong>のしるしで、その出来事がどちらに向かっているかを見ます。<br>▼ 悪化 ／ ▲ 改善 ／ ◆ 転換点(大きな変わり目) ／ ● 中立</li>
+      <li><strong>まんなかが白い点(輪郭だけの点)</strong>は、ニュース記事からコンピューターが自動でぬき出したものです。まちがいがふくまれることがあるので、目印を変えています。</li>
+      <li><strong>下のグラフ(タイムライン)</strong>は、1日ごとの出来事の数です。グラフをなぞると、その期間だけを地図に出せます。</li>
+      <li>「避難を強いられた人の数」をオンにすると、ふるさとをはなれなければならなかった人の多い国が、こい色でぬられます。</li>
+    </ol>
+  </section>
+
+  <section id="ja-links" class="card">
+    <h2>🔗 出来事どうしの「つながり」</h2>
+    <p>このサイトでいちばん大切にしたいのは、出来事と出来事の<strong>つながり</strong>を見ることです。いま、同じ国・同じ週に重なって起きた出来事をもとに、AI が「これとこれは関係していそう」という候補を出し、<strong>理由(根拠)</strong>と<strong>どのくらい確かか(確信度)</strong>をそえて図にする準備を進めています。</p>
+    <p>AI の考えはまちがうこともあります。だから、つながりは「答え」ではなく「考えるきっかけ」として見てください。公開する前には人が目を通します。</p>
+  </section>
+
+  <section id="ja-data" class="card">
+    <h2>📚 データの出どころ</h2>
+    <p>すべて、だれでも見られる公開データです。数時間〜1日ごとに自動で集めています。</p>
+    <dl class="sources">
+      <dt><a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a> <span class="badge">公的機関</span></dt>
+      <dd>アメリカ地質調査所。世界の地震の場所と大きさ。</dd>
+      <dt><a href="https://www.gdacs.org/" rel="noopener">GDACS</a> <span class="badge">公的機関</span></dt>
+      <dd>国連と EU による世界災害警報。台風・洪水・火山・干ばつなど。</dd>
+      <dt><a href="https://go.ifrc.org/" rel="noopener">IFRC GO</a> <span class="badge">公的機関</span></dt>
+      <dd>国際赤十字・赤新月社連盟。各地の人道支援が必要な出来事。</dd>
+      <dt><a href="https://www.who.int/emergencies/disease-outbreak-news" rel="noopener">WHO 感染症発生ニュース</a> <span class="badge">公的機関</span></dt>
+      <dd>世界保健機関が知らせる、病気の流行の情報。</dd>
+      <dt><a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a> <span class="badge">公的機関</span></dt>
+      <dd>国連難民高等弁務官事務所。国ごとの、避難を強いられた人の数(1年ごと)。</dd>
+      <dt><a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a> <span class="badge low">自動ぬき出し</span></dt>
+      <dd>世界中のニュース記事から、出来事をコンピューターで自動的にぬき出したもの。分野が広いかわりに、まちがいもあります。</dd>
+    </dl>
+    <p class="small">記事の本文は保存せず、見出しともとの記事へのリンクだけをのせています。地図の国境は <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>、地図の表示には <a href="https://maplibre.org/" rel="noopener">MapLibre</a> を使っています。</p>
+  </section>
+
+  <section id="ja-limits" class="card">
+    <h2>⚠️ このサイトでわからないこと</h2>
+    <ul>
+      <li><strong>世界のすべてはのっていません。</strong>ニュースになりにくい場所や、データを出しにくい国の出来事は、少なく見えることがあります。点が少ない場所が「平和」とはかぎりません。</li>
+      <li><strong>点の数は、ことの重さとはちがいます。</strong>報道がたくさんある国ほど点が多くなりやすいです。</li>
+      <li><strong>まちがいや、おくれがあります。</strong>とくに自動でぬき出したニュースや、AI が出したつながりは、まちがうことがあります。大事なことは、リンク先の元の情報でたしかめてください。</li>
+      <li><strong>いのちを守るための速報ではありません。</strong>災害のときは、住んでいる国や町の公式の情報(日本なら気象庁や自治体)にしたがってください。</li>
+      <li>日本語の見出しは、まだ英語のままのものがあります。これから順に日本語にしていきます。</li>
+    </ul>
+  </section>
+
+  <section id="ja-feel" class="card soft">
+    <h2>🌱 こわくなったら</h2>
+    <p>世界のたいへんな出来事を見て、不安になるのは、とても自然なことです。そんなときは、ひと休みしましょう。</p>
+    <ul>
+      <li>家族や先生など、身近な大人と話してみてください。</li>
+      <li>多くの場所で、助けにかけつけている人たちがいます。▲ のしるしは、よくなっていることです。</li>
+      <li>見たくないときは、見なくてだいじょうぶです。</li>
+    </ul>
+    <p class="small">大人の方へ: お子さんと一緒に見るときは、「なぜ起きたんだろう」「だれが助けているんだろう」と問いかけながら見るのがおすすめです。</p>
+  </section>
+
+  <section class="card plain">
+    <h2>このサイトをつくっている人たち</h2>
+    <p>完全に無料で、広告もない、非営利のサイトです。プログラムはすべて <a href="https://github.com/sawagit/Present-for-Kids" rel="noopener">GitHub</a> で公開しています。まちがいに気づいたら、GitHub の Issue で教えてください。</p>
+  </section>
+</article>
+
+<!-- ===================== English ===================== -->
+<article lang="en">
+  <nav class="toc" aria-label="Contents">
+    <a href="#en-what">What is this?</a>
+    <a href="#en-how">How to read it</a>
+    <a href="#en-links">Connections</a>
+    <a href="#en-data">Data sources</a>
+    <a href="#en-limits">Limits</a>
+    <a href="#en-feel">If it feels scary</a>
+  </nav>
+
+  <section id="en-what" class="card">
+    <h2>🌏 What is this?</h2>
+    <p class="lead">A site that gathers what is happening around the world right now onto one map, so you can see it all at once.</p>
+    <p>Earthquakes and floods, conflicts, the spread of disease, hard times in people’s lives, human rights, and new technologies like AI. In the news these sound like separate stories, but they are often connected. Heavy rain can ruin crops, food becomes more expensive, families struggle, and some have to leave their homes.</p>
+    <p>Our goal is <strong>understanding the world today, so that the children of the future can live happily</strong>. It is not here to scare anyone. That is why we collect <strong>signs of improvement with the same weight</strong> as things getting worse.</p>
+    <div class="note">
+      <h3>About the name</h3>
+      <p>The word <em>present</em> means both “now” and “a gift.”<br>Knowing the world’s <strong>present</strong> can be a <strong>present</strong> for the children of the future.</p>
+    </div>
+  </section>
+
+  <section id="en-how" class="card">
+    <h2>🔍 How to read it</h2>
+    <ol class="steps">
+      <li><strong>Dots on the map</strong> show where things happened. Bigger dots mean bigger events. Tap a dot for details and a link to the original source.</li>
+      <li><strong>The colour</strong> of a dot shows its category.
+        <ul class="legend">
+          <li><i style="background:var(--c1)"></i>Disasters &amp; climate</li>
+          <li><i style="background:var(--c2)"></i>Conflict &amp; security</li>
+          <li><i style="background:var(--c3)"></i>Economy &amp; inequality</li>
+          <li><i style="background:var(--c4)"></i>Politics &amp; governance</li>
+          <li><i style="background:var(--c5)"></i>Public health</li>
+          <li><i style="background:var(--c6)"></i>Culture &amp; society</li>
+          <li><i style="background:var(--c7)"></i>AI &amp; technology</li>
+          <li><i style="background:var(--c8)"></i>Human rights</li>
+        </ul>
+        Use the buttons on the side to show only the categories you want.
+      </li>
+      <li><strong>Direction</strong> marks tell you which way things are going.<br>▼ Worsening / ▲ Improving / ◆ Turning point / ● Neutral</li>
+      <li><strong>Outlined dots</strong> (hollow in the middle) were picked out of news articles automatically by a computer. They can be wrong, so they look different.</li>
+      <li><strong>The timeline</strong> at the bottom counts events per day. Drag across it to show only that period on the map.</li>
+      <li>Turn on “people forced to flee” to shade countries by how many people had to leave their homes.</li>
+    </ol>
+  </section>
+
+  <section id="en-links" class="card">
+    <h2>🔗 How events connect</h2>
+    <p>What we care about most is seeing the <strong>connections</strong> between events. Based on events that overlap in the same country in the same week, we are preparing a view where AI suggests “these may be related,” together with its <strong>reasons (evidence)</strong> and <strong>how sure it is (confidence)</strong>.</p>
+    <p>AI can be wrong. Please treat a connection as a starting point for thinking, not as the answer. A person reviews connections before they are published.</p>
+  </section>
+
+  <section id="en-data" class="card">
+    <h2>📚 Where the data comes from</h2>
+    <p>Everything is open data that anyone can look at. It is collected automatically every few hours to once a day.</p>
+    <dl class="sources">
+      <dt><a href="https://earthquake.usgs.gov/" rel="noopener">USGS</a> <span class="badge">Official</span></dt>
+      <dd>U.S. Geological Survey. Location and size of earthquakes worldwide.</dd>
+      <dt><a href="https://www.gdacs.org/" rel="noopener">GDACS</a> <span class="badge">Official</span></dt>
+      <dd>Global Disaster Alert and Coordination System (UN and EU). Cyclones, floods, volcanoes, droughts and more.</dd>
+      <dt><a href="https://go.ifrc.org/" rel="noopener">IFRC GO</a> <span class="badge">Official</span></dt>
+      <dd>International Federation of Red Cross and Red Crescent Societies. Emergencies that need humanitarian help.</dd>
+      <dt><a href="https://www.who.int/emergencies/disease-outbreak-news" rel="noopener">WHO Disease Outbreak News</a> <span class="badge">Official</span></dt>
+      <dd>Disease outbreaks reported by the World Health Organization.</dd>
+      <dt><a href="https://www.unhcr.org/refugee-statistics/" rel="noopener">UNHCR</a> <span class="badge">Official</span></dt>
+      <dd>UN Refugee Agency. Yearly numbers of people forced to flee, by country.</dd>
+      <dt><a href="https://www.gdeltproject.org/" rel="noopener">The GDELT Project</a> <span class="badge low">Machine-coded</span></dt>
+      <dd>Events extracted automatically from news around the world. It covers many topics, but makes mistakes.</dd>
+    </dl>
+    <p class="small">We never store article text, only headlines and links to the original. Borders from <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>; map drawn with <a href="https://maplibre.org/" rel="noopener">MapLibre</a>.</p>
+  </section>
+
+  <section id="en-limits" class="card">
+    <h2>⚠️ What this site cannot tell you</h2>
+    <ul>
+      <li><strong>It does not show everything.</strong> Places that rarely make the news, or countries that publish little data, may look quieter than they are. Few dots does not mean peace.</li>
+      <li><strong>The number of dots is not the same as how serious things are.</strong> Countries with more news coverage tend to get more dots.</li>
+      <li><strong>There are mistakes and delays.</strong> Machine-coded news and AI-suggested connections in particular can be wrong. Check important things at the original source.</li>
+      <li><strong>This is not an emergency warning service.</strong> In a disaster, follow official information from your own country and local authorities.</li>
+      <li>Some Japanese headlines are still in English. We are translating them step by step.</li>
+    </ul>
+  </section>
+
+  <section id="en-feel" class="card soft">
+    <h2>🌱 If it feels scary</h2>
+    <p>It is completely natural to feel worried when you see hard things happening in the world. If you do, take a break.</p>
+    <ul>
+      <li>Talk with a family member, a teacher, or another adult you trust.</li>
+      <li>In many places, people are rushing to help. The ▲ mark shows things getting better.</li>
+      <li>If you don’t want to look, that is OK.</li>
+    </ul>
+    <p class="small">For grown-ups: when looking with children, try asking “why do you think this happened?” and “who is helping?”</p>
+  </section>
+
+  <section class="card plain">
+    <h2>Who makes this site</h2>
+    <p>The site is completely free, has no ads, and is non-profit. All the code is open on <a href="https://github.com/sawagit/Present-for-Kids" rel="noopener">GitHub</a>. If you spot a mistake, please tell us in a GitHub issue.</p>
+  </section>
+</article>
+
+</main>
+
+<script src="about.js"></script>
+</body>
+</html>
