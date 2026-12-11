@@ -110,6 +110,7 @@
       people: (n) => `${n.toLocaleString()} 人`, noData: 'データなし',
       ago: (m) => (m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`),
       articles: (n) => `報道 ${n} 件`, total: '合計',
+      toDark: '🌙 暗い表示', toLight: '☀️ 明るい表示',
     },
     en: {
       tagline: 'Seeing what is happening in the world, for the children of the future',
@@ -132,6 +133,7 @@
       people: (n) => `${n.toLocaleString()} people`, noData: 'no data',
       ago: (m) => (m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`),
       articles: (n) => `${n} articles`, total: 'Total',
+      toDark: '🌙 Dark', toLight: '☀️ Light',
     },
   };
 
@@ -191,12 +193,38 @@
     });
     applyLang();
   }
+  // ---------- 明るい/暗い表示の切り替え ----------
+  // 最初は必ず明るいテーマで開く。OS がダークモードでも自動では暗くしない。
+  // 理由: 子どもが見るサイトとして、黒い画面は「不穏な感じ」が強いという判断(2026-12、やすさん)。
+  // 暗い表示を選んだ人の設定だけを保存し、次に開いたときも同じにする。
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('pfk-theme'); } catch (_) { /* 保存領域が使えない */ }
+    setTheme(saved === 'dark' ? 'dark' : 'light');
+    $('theme-btn').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('pfk-theme', next); } catch (_) { /* 保存できなくても表示は続ける */ }
+      renderAll(); // 地図とグラフは CSS 変数から色を読み直す必要があるので描き直す
+    });
+  }
+  // テーマを html 要素の data-theme 属性に設定し、ボタンの文字を「次に切り替わる先」にする。
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    updateThemeBtn();
+  }
+  function updateThemeBtn() {
+    const b = $('theme-btn');
+    if (b) b.textContent = document.documentElement.dataset.theme === 'dark' ? t('toLight') : t('toDark');
+  }
+
   // data-i18n の付いた要素の文字を、選ばれた言語の文言に差し替える。
   function applyLang() {
     document.documentElement.lang = state.lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+    updateThemeBtn(); // 切り替えボタンの文字も言語に合わせる
   }
 
   // ---------- 表示用の文字を作る ----------
@@ -773,15 +801,14 @@
       map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 4), speed: 1.4 });
       openPopup([e], ll);
     });
-    // OS のダークモード切り替えに合わせて、地図とグラフの色を塗り直す(古いブラウザは addListener)。
-    const mq = matchMedia('(prefers-color-scheme: dark)');
-    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(() => renderAll());
+    // OS のダークモードには追従しない(initTheme の説明を参照)。テーマは右上のボタンでだけ切り替える。
   }
 
   // 起動処理: 言語と操作を準備 → データ読み込み → 最初は直近7日を表示。
   // 読み込みに失敗したら、地図の上にお知らせを出して止める。
   async function main() {
     initLang();
+    initTheme();
     initControls();
     initTimeline();
     let geo;

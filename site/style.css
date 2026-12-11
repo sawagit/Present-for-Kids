@@ -1,51 +1,40 @@
 /* 見た目の設定。
-   色はすべて「役割」の名前(--surface-1 = 背景、--text-primary = 本文の文字 など)で定義し、
-   ダークモードではここ(:root の下の2か所)だけを差し替える。本体は役割名だけを使う。
+   色はすべて「役割」の名前(--surface-1 = カードの背景、--text-primary = 本文の文字 など)で定義し、
+   テーマの切り替えでは :root の値だけを差し替える。本体は役割名だけを使う。
    --c1〜--c8 は分野の色。色覚の多様性に配慮して検証済みの8色パレットを、決まった順番で使う。
-   ダークモードの色は単純な反転ではなく、暗い背景で見やすいよう段階を選び直したもの。 */
+
+   子ども向けの明るいテーマ(2026-12 試作):
+   - 以前は OS がダークモードだと自動で黒い画面になり、「不穏な感じが強い」という声があった。
+     サイトの目的は恐怖を煽ることではなく理解なので、OS の設定に関係なく、最初は必ず明るいテーマで開く。
+     暗い画面が好みの人のために、右上のボタンでダークに切り替えられるようにしてある(data-theme="dark")。
+   - 背景は真っ白ではなく、少し暖かいクリーム色(紙や絵本のような柔らかさ)。
+   - 海は空色、陸は淡い若草色にして、地球儀や地図帳のような親しみのある配色にした。
+   - 分野の8色は、明るい背景用に検証済みの値をそのまま使う(変えると見分けやすさの検証がやり直しになる)。 */
 :root {
   color-scheme: light;
-  --surface-0: #f4f3ef;
-  --surface-1: #fcfcfb;
-  --surface-2: #ebeae5;
-  --border: #d9d7d0;
-  --text-primary: #0b0b0b;
-  --text-secondary: #52514e;
-  --text-muted: #6d6c67;
-  --accent: #256abf;
-  --ocean: #e6edf3;
-  --land: #f7f6f2;
-  --land-line: #c9c7bf;
-  /* 避難者数の塗り分け(少→多の5段階)。分野の色と混ざらないよう色相のない灰色にした */
-  --choro-1: #e4e3de; --choro-2: #c9c7c0; --choro-3: #a3a19a; --choro-4: #7a7872; --choro-5: #55534e;
+  --surface-0: #fff8ec;   /* ページ全体の背景: 暖かいクリーム色 */
+  --surface-1: #ffffff;   /* カード(地図・パネル・タイムライン)の背景 */
+  --surface-2: #fff0d6;   /* 押されたボタンやホバー: 背景より少し濃いクリーム */
+  --border: #f0dfc2;      /* 枠線: 灰色ではなく暖色寄りにして、冷たい印象を避ける */
+  --text-primary: #2b2a33; /* 真っ黒より少し柔らかい濃紺グレー(読みやすさのコントラストは十分に保つ) */
+  --text-secondary: #4f4d5c;
+  --text-muted: #6b6878;
+  --accent: #1f6fc9;
+  --ocean: #cfe9fb;       /* 海: 明るい空色 */
+  --land: #f4f9e8;        /* 陸: ほんのり若草色(出来事の点の色が埋もれないよう、ごく淡くした) */
+  --land-line: #b9cfa0;   /* 国境: 若草色を少し濃くしたもの */
+  /* 避難者数の塗り分け(少→多の5段階)。分野の色(青・橙・緑・黄・桃・緑・紫・赤)と混ざらないよう、
+     色相の弱い「暖かい灰色〜茶」にした。黒っぽくなりすぎないよう、一番濃い段も茶色止まり。 */
+  --choro-1: #efe6d6; --choro-2: #ddcdb2; --choro-3: #c2ab88; --choro-4: #9c8463; --choro-5: #735f45;
   --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100;
   --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #e34948;
-  --brush: rgba(37, 106, 191, 0.12);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --brush: rgba(31, 111, 201, 0.12);
+  --shadow: 0 2px 10px rgba(173, 132, 72, 0.14); /* 影も暖色にして、ふんわり浮いて見えるようにする */
+  --radius: 16px;         /* 角を大きく丸めて、やさしい印象にする */
+  --header-bg: linear-gradient(180deg, #d9efff 0%, #fff8ec 100%); /* 見出し: 空から地面へのグラデーション */
 }
-/* OS がダークモードのとき。data-theme="light" で明示的にライトにした場合は除く */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --surface-0: #121211;
-    --surface-1: #1a1a19;
-    --surface-2: #262624;
-    --border: #383835;
-    --text-primary: #f0efec;
-    --text-secondary: #c3c2b7;
-    --text-muted: #9a998f;
-    --accent: #5598e7;
-    --ocean: #151a20;
-    --land: #2a2a28;
-    --land-line: #45453f;
-    --choro-1: #3a3a37; --choro-2: #55544f; --choro-3: #77766f; --choro-4: #a09f97; --choro-5: #cfcec6;
-    --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
-    --c5: #d55181; --c6: #0ca30c; --c7: #9085e9; --c8: #e66767;
-    --brush: rgba(85, 152, 231, 0.18);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-  }
-}
-/* 将来の切り替えボタン用: data-theme="dark" で明示的にダークにしたとき(上と同じ値) */
+/* ダークテーマ: 右上のボタンで選んだときだけ使う(OS の設定では自動で切り替えない)。
+   色は単純な反転ではなく、暗い背景で見やすいよう段階を選び直したもの(以前のダーク表示と同じ値)。 */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface-0: #121211;
@@ -64,6 +53,7 @@
   --c5: #d55181; --c6: #0ca30c; --c7: #9085e9; --c8: #e66767;
   --brush: rgba(85, 152, 231, 0.18);
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --header-bg: var(--surface-1);
 }
 
 * { box-sizing: border-box; }
@@ -71,7 +61,8 @@ html, body { margin: 0; }
 body {
   background: var(--surface-0);
   color: var(--text-primary);
-  font: 15px/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  /* 丸ゴシック系の書体があればそれを使う(やわらかい印象)。外部フォントは読み込まず、端末に入っているものだけを使う */
+  font: 15px/1.7 "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "M PLUS Rounded 1c", "BIZ UDPGothic", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
 }
 button { font: inherit; color: inherit; }
 h1, h2 { margin: 0; }
@@ -81,12 +72,17 @@ h2 { font-size: 15px; font-weight: 600; }
 
 .top {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface-1);
+  padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--header-bg);
 }
-.brand h1 { font-size: 20px; letter-spacing: 0.01em; }
+.brand h1 { font-size: 22px; letter-spacing: 0.01em; display: flex; align-items: center; gap: 8px; }
+/* ロゴ代わりの小さな地球のマーク(SVG を index.html に直接書いている) */
+.brand .logo { width: 28px; height: 28px; flex-shrink: 0; }
 .tagline { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
-.lang { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
-.lang button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.lang { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; flex-shrink: 0; background: var(--surface-1); }
+/* 明るい/暗いの切り替えボタン */
+.theme-btn { border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.lang button { border: 0; background: transparent; padding: 6px 14px; cursor: pointer; font-size: 13px; }
 .lang button[aria-pressed="true"] { background: var(--surface-2); font-weight: 600; }
 
 /* 画面の配置(PC): 左上に地図、左下にタイムライン、右に縦長のパネル */
@@ -97,13 +93,13 @@ h2 { font-size: 15px; font-weight: 600; }
   grid-template-areas: "map panel" "timeline panel";
   gap: 12px; padding: 12px 20px;
 }
-.map-wrap { grid-area: map; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--ocean); }
+.map-wrap { grid-area: map; position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--ocean); box-shadow: var(--shadow); }
 #map { position: absolute; inset: 0; }
 .panel {
-  grid-area: panel; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  grid-area: panel; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 14px; display: flex; flex-direction: column; min-height: 0; max-height: calc(62vh + 300px); overflow: hidden;
 }
-.timeline-wrap { grid-area: timeline; display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px 4px; }
+.timeline-wrap { grid-area: timeline; display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px 4px; }
 
 .map-note {
   position: absolute; left: 12px; top: 12px; max-width: 70%; background: var(--surface-1); color: var(--text-secondary);
@@ -151,7 +147,7 @@ h2 { font-size: 15px; font-weight: 600; }
 .timeline-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .ranges { display: flex; gap: 4px; }
 .ranges button {
-  border: 1px solid var(--border); background: transparent; border-radius: 6px; padding: 2px 10px; font-size: 12.5px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 2px 12px; font-size: 12.5px; cursor: pointer;
 }
 .ranges button[aria-pressed="true"] { background: var(--surface-2); font-weight: 600; }
 /* touch-action: none = スマホでグラフをなぞったときにページがスクロールせず、期間選択になるようにする */
@@ -178,7 +174,7 @@ h2 { font-size: 15px; font-weight: 600; }
 .tooltip .dot { width: 8px; height: 8px; }
 
 /* 地図のポップアップ(MapLibre の既定の見た目を、サイトの色に合わせて上書き) */
-.maplibregl-popup-content { background: var(--surface-1); color: var(--text-primary); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow); max-width: 320px; }
+.maplibregl-popup-content { background: var(--surface-1); color: var(--text-primary); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); max-width: 320px; }
 .maplibregl-popup-tip { display: none; }
 .maplibregl-popup-close-button { color: var(--text-muted); font-size: 18px; }
 .popup .pi { padding: 6px 0; border-bottom: 1px solid var(--border); }
@@ -190,7 +186,11 @@ h2 { font-size: 15px; font-weight: 600; }
 
 /* スマホ・狭い画面: 地図 → タイムライン → パネルの順に縦に並べる */
 @media (max-width: 900px) {
-  .top { padding: 10px 16px; }
+  /* 狭い画面では見出しとボタンを2段に分ける(横に並べると題名が1語ずつ折り返して崩れるため) */
+  .top { padding: 10px 16px; flex-wrap: wrap; }
+  .brand { flex: 1 1 100%; }
+  .brand h1 { font-size: 20px; }
+  .top-actions { flex: 1 1 100%; justify-content: flex-end; }
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 58vh auto auto;
