@@ -17,7 +17,7 @@ from unittest import mock
 
 from collector import analysis, geo, run, store
 from collector.schema import CATEGORIES, upgrade_event, validate_event
-from collector.sources import gdacs, gdelt, reliefweb, unhcr, usgs
+from collector.sources import gdacs, gdelt, ifrc, unhcr, usgs, who
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -158,40 +158,42 @@ class GdeltTest(unittest.TestCase):
         self.assertEqual(len(waits), gdelt.ROUND_RETRIES)
 
 
-class ReliefwebTest(unittest.TestCase):
-    """ReliefWeb レポートの分野の判定と、難民・移動タグ。"""
+class IfrcTest(unittest.TestCase):
+    """IFRC の緊急事態の変換。種別から分野、黄/橙/赤から深刻度、難民・移動タグ。"""
 
     def test_parse(self):
-        evs = reliefweb.parse(load("reliefweb.json"))
-        self.assertEqual(len(evs), 2)  # map-only item dropped
-        sit, chol = evs
-        self.assertEqual(sit["category"], "human_rights")
-        self.assertEqual(sit["location"]["country_iso3"], "SDN")
-        self.assertEqual(sit["occurred_at"], "2026-11-06T00:00:00Z")
-        self.assertIn("/report/sudan/", sit["urls"][0])
-        self.assertEqual(sit["direction"], "neutral")
-        self.assertEqual(chol["category"], "public_health")
-
-    def test_displacement_tag(self):
-        doc = load("reliefweb.json")
-        doc["data"][0]["fields"]["title"] = "Refugees arrive in Chad"
-        self.assertEqual(reliefweb.parse(doc)[0]["tags"], ["displacement"])
-
-    def test_query_shape(self):
-        from datetime import datetime, timezone
-        q = reliefweb.query(datetime(2026, 11, 7, tzinfo=timezone.utc))
-        self.assertEqual(q["filter"]["value"]["from"], "2026-11-07T00:00:00+00:00")
+        evs = ifrc.parse(load("ifrc.json"))
+        self.assertEqual(len(evs), 3)  # 日付のない行は飛ばす
+        epi, move, storm = evs
+        self.assertEqual(epi["id"], "ifrc:8001")
+        self.assertEqual((epi["category"], epi["type"]), ("public_health", "epidemic"))
+        self.assertEqual(epi["severity"]["level"], "high")  # Orange
+        self.assertEqual(epi["location"]["country_iso3"], "COD")
+        self.assertEqual(epi["urls"], ["https://go.ifrc.org/emergencies/8001"])
+        self.assertEqual(move["category"], "human_rights")
+        self.assertEqual(move["tags"], ["displacement"])
+        self.assertEqual(move["attrs"]["affected_iso3"], ["SDN", "TCD"])
+        self.assertEqual(move["severity"]["value"], 250000)
+        self.assertEqual((storm["category"], storm["type"]), ("disaster_climate", "pluvial_flash_flood"))
+        self.assertEqual(storm["severity"]["level"], "medium")  # Yellow
 
 
-class ReliefwebSkipTest(unittest.TestCase):
-    """appname が未登録のとき、失敗ではなくスキップになるか。"""
+class WhoTest(unittest.TestCase):
+    """WHO 疾病アウトブレイクニュースの変換。題名から国を求められるか。"""
 
-    def test_skipped_without_appname_is_not_a_failure(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.dict("os.environ", {}, clear=True):
-            code = run.main(["--sources", "reliefweb", "--out", d, "--strict"])
-            status = json.loads((Path(d) / "status.json").read_text())
-        self.assertEqual(code, 0)
-        self.assertIn("RELIEFWEB_APPNAME", status["reliefweb"]["skipped"])
+    def test_parse(self):
+        evs = who.parse(load("who.json"))
+        self.assertEqual(len(evs), 2)  # UrlName のない行は飛ばす
+        mbg, multi = evs
+        self.assertEqual(mbg["category"], "public_health")
+        self.assertEqual(mbg["location"]["country_iso3"], "ETH")
+        self.assertEqual(mbg["urls"], ["https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON590"])
+        self.assertEqual(mbg["attrs"]["don_id"], "2026-DON590")
+        self.assertIsNone(multi["location"]["country_iso3"])  # 国でない地名は推測しない
+
+    def test_country_from_title(self):
+        self.assertEqual(who.country_from_title("Avian Influenza A(H5N1) – Cambodia"), ("Cambodia", "KHM"))
+        self.assertEqual(who.country_from_title("Cholera"), (None, None))
 
 
 class UnhcrTest(unittest.TestCase):
@@ -309,14 +311,14 @@ class AnalysisTest(unittest.TestCase):
         twin["location"]["lat"] += 0.3
         clash = next(e for e in gdelt.parse_rows(GdeltTest().rows()) if e["type"] == "cameo_190")
         aid = json.loads(json.dumps(clash))
-        aid.update(id="reliefweb:1", source="reliefweb", category="public_health",
+        aid.update(id="who:1", source="who", category="public_health",
                    direction="neutral", occurred_at=clash["occurred_at"].replace("07T", "06T"))
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             store.merge_events(d, "usgs", quakes)
             store.merge_events(d, "gdacs", [twin])
             store.merge_events(d, "gdelt", [clash])
-            store.merge_events(d, "reliefweb", [aid])
+            store.merge_events(d, "who", [aid])
             res = analysis.build(d, now=datetime(2026, 11, 15, tzinfo=timezone.utc))
             grid = json.loads((d / "analysis" / "country_weeks.json").read_text())
             cands = json.loads((d / "analysis" / "link_candidates.json").read_text())

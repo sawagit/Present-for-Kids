@@ -36,6 +36,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch all sources (dry run)
-        env:
-          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
         run: python -m collector.run --all --dry-run --strict --gdelt-slices 4

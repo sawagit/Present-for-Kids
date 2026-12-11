@@ -1,0 +1,13 @@
+{"count": 4, "next": null, "previous": null, "results": [
+ {"id": 8001, "name": "DRC: Cholera outbreak - 11-2026", "dtype": {"id": 1, "name": "Epidemic"},
+  "countries": [{"iso3": "COD", "name": "Congo, Dem. Rep. of the"}], "num_affected": null,
+  "ifrc_severity_level": 1, "ifrc_severity_level_display": "Orange", "glide": "EP-2026-000123-COD",
+  "disaster_start_date": "2026-11-20T00:00:00Z", "updated_at": "2026-11-25T08:00:00.123456Z", "appeals": [{"id": 1}]},
+ {"id": 8002, "name": "Chad: Population movement from Sudan", "dtype": {"id": 5, "name": "Population Movement"},
+  "countries": [{"iso3": "TCD", "name": "Chad"}, {"iso3": "SDN", "name": "Sudan"}], "num_affected": 250000,
+  "ifrc_severity_level": 2, "glide": "", "disaster_start_date": "2026-11-10T00:00:00Z", "updated_at": null, "appeals": []},
+ {"id": 8003, "name": "PRY: Severe storm", "dtype": {"id": 27, "name": "Pluvial/Flash Flood"},
+  "countries": [{"iso3": "PRY", "name": "Paraguay"}], "num_affected": null,
+  "ifrc_severity_level": 0, "disaster_start_date": "2026-12-08T00:00:00Z", "appeals": []},
+ {"id": 8004, "name": "No date", "dtype": {"id": 13, "name": "Other"}, "countries": [], "disaster_start_date": null}
+]}

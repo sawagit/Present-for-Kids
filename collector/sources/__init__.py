@@ -8,6 +8,6 @@
 新しいソースを足すときは、この形のモジュールを作って下の SOURCES に加えるだけでよい。
 """
 
-from . import gdacs, gdelt, reliefweb, unhcr, usgs
+from . import gdacs, gdelt, ifrc, unhcr, usgs, who
 
-SOURCES = {m.NAME: m for m in (usgs, gdacs, gdelt, reliefweb, unhcr)}
+SOURCES = {m.NAME: m for m in (usgs, gdacs, gdelt, ifrc, who, unhcr)}
