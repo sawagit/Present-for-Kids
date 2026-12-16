@@ -23,42 +23,42 @@
   },
   "gdelt": {
     "by_category": {
-      "conflict_security": 86,
-      "culture_society": 1,
-      "economy_inequality": 50,
-      "human_rights": 78,
-      "politics_governance": 85
+      "conflict_security": 92,
+      "culture_society": 6,
+      "economy_inequality": 42,
+      "human_rights": 61,
+      "politics_governance": 99
     },
     "by_direction": {
-      "improving": 136,
-      "turning_point": 4,
-      "worsening": 160
+      "improving": 141,
+      "turning_point": 7,
+      "worsening": 152
     },
     "cadence": "daily",
     "count": 300,
     "error": null,
-    "finished_at": "2026-12-15T20:51:13Z",
+    "finished_at": "2026-12-16T12:51:31Z",
     "kind": "events",
-    "last_success": "2026-12-15T20:51:13Z",
-    "new": 298,
-    "newest": "2026-12-15T00:00:00Z",
+    "last_success": "2026-12-16T12:51:31Z",
+    "new": 215,
+    "newest": "2026-12-16T00:00:00Z",
     "ok": true,
-    "oldest": "2026-12-14T00:00:00Z",
-    "seconds": 8.9,
+    "oldest": "2026-12-15T00:00:00Z",
+    "seconds": 18.4,
     "skipped": null,
     "stats": {
       "dropped_rows": {
-        "few_articles": 6882,
-        "no_location": 707,
-        "not_root": 51248,
-        "old_event": 86,
-        "other_code": 45729
+        "few_articles": 7980,
+        "no_location": 733,
+        "not_root": 53647,
+        "old_event": 55,
+        "other_code": 47497
       },
-      "kept_rows": 4962,
-      "slices_missing": 3,
-      "slices_ok": 93
+      "kept_rows": 5526,
+      "slices_missing": 0,
+      "slices_ok": 96
     },
-    "updated": 2,
+    "updated": 34,
     "with_coords": 300
   },
   "ifrc": {
@@ -66,22 +66,22 @@
       "conflict_security": 2,
       "disaster_climate": 38,
       "human_rights": 3,
-      "public_health": 3
+      "public_health": 4
     },
     "by_direction": {
-      "neutral": 46
+      "neutral": 47
     },
     "cadence": "daily",
-    "count": 46,
+    "count": 47,
     "error": null,
-    "finished_at": "2026-12-15T20:51:15Z",
+    "finished_at": "2026-12-16T12:51:33Z",
     "kind": "events",
-    "last_success": "2026-12-15T20:51:15Z",
-    "new": 2,
+    "last_success": "2026-12-16T12:51:33Z",
+    "new": 1,
     "newest": "2026-12-14T00:00:00Z",
     "ok": true,
     "oldest": "2026-10-18T00:00:00Z",
-    "seconds": 1.6,
+    "seconds": 1.4,
     "skipped": null,
     "updated": 0,
     "with_coords": 0
@@ -143,10 +143,10 @@
     "cadence": "daily",
     "count": 30,
     "error": null,
-    "finished_at": "2026-12-15T20:51:16Z",
+    "finished_at": "2026-12-16T12:51:34Z",
     "kind": "events",
-    "last_success": "2026-12-15T20:51:16Z",
-    "new": 1,
+    "last_success": "2026-12-16T12:51:34Z",
+    "new": 0,
     "newest": "2026-12-15T09:41:35Z",
     "ok": true,
     "oldest": "2026-05-28T14:43:00Z",
