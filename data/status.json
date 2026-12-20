@@ -9,16 +9,16 @@
     "cadence": "hourly",
     "count": 100,
     "error": null,
-    "finished_at": "2026-12-19T22:15:13Z",
+    "finished_at": "2026-12-20T01:08:12Z",
     "kind": "events",
-    "last_success": "2026-12-19T22:15:13Z",
-    "new": 4,
-    "newest": "2026-12-19T21:36:22Z",
+    "last_success": "2026-12-20T01:08:12Z",
+    "new": 7,
+    "newest": "2026-12-20T00:32:44Z",
     "ok": true,
     "oldest": "2026-10-24T01:00:00Z",
-    "seconds": 2.8,
+    "seconds": 3.8,
     "skipped": null,
-    "updated": 79,
+    "updated": 63,
     "with_coords": 100
   },
   "gdelt": {
@@ -113,25 +113,25 @@
   },
   "usgs": {
     "by_category": {
-      "disaster_climate": 16
+      "disaster_climate": 15
     },
     "by_direction": {
-      "worsening": 16
+      "worsening": 15
     },
     "cadence": "hourly",
-    "count": 16,
+    "count": 15,
     "error": null,
-    "finished_at": "2026-12-19T22:15:10Z",
+    "finished_at": "2026-12-20T01:08:09Z",
     "kind": "events",
-    "last_success": "2026-12-19T22:15:10Z",
+    "last_success": "2026-12-20T01:08:09Z",
     "new": 3,
-    "newest": "2026-12-19T21:36:22Z",
+    "newest": "2026-12-20T00:32:44Z",
     "ok": true,
-    "oldest": "2026-12-18T22:28:12Z",
-    "seconds": 0.1,
+    "oldest": "2026-12-19T04:00:35Z",
+    "seconds": 0.2,
     "skipped": null,
     "updated": 1,
-    "with_coords": 16
+    "with_coords": 15
   },
   "who": {
     "by_category": {
