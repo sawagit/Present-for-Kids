@@ -1,25 +1,14 @@
 {
   "gdacs": {
-    "by_category": {
-      "disaster_climate": 100
-    },
-    "by_direction": {
-      "worsening": 100
-    },
     "cadence": "hourly",
-    "count": 100,
-    "error": null,
-    "finished_at": "2026-12-24T11:38:19Z",
+    "count": 0,
+    "error": "FetchError: URLError for https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP: <urlopen error timed out>",
+    "finished_at": "2026-12-24T18:55:52Z",
     "kind": "events",
     "last_success": "2026-12-24T11:38:19Z",
-    "new": 6,
-    "newest": "2026-12-24T07:40:46Z",
-    "ok": true,
-    "oldest": "2026-10-24T01:00:00Z",
-    "seconds": 1.5,
-    "skipped": null,
-    "updated": 73,
-    "with_coords": 100
+    "ok": false,
+    "seconds": 194.3,
+    "skipped": null
   },
   "gdelt": {
     "by_category": {
@@ -121,16 +110,16 @@
     "cadence": "hourly",
     "count": 16,
     "error": null,
-    "finished_at": "2026-12-24T11:38:17Z",
+    "finished_at": "2026-12-24T18:52:38Z",
     "kind": "events",
-    "last_success": "2026-12-24T11:38:17Z",
-    "new": 5,
-    "newest": "2026-12-24T07:40:46Z",
+    "last_success": "2026-12-24T18:52:38Z",
+    "new": 6,
+    "newest": "2026-12-24T17:35:11Z",
     "ok": true,
-    "oldest": "2026-12-23T12:02:52Z",
+    "oldest": "2026-12-23T20:12:15Z",
     "seconds": 0.1,
     "skipped": null,
-    "updated": 0,
+    "updated": 2,
     "with_coords": 16
   },
   "who": {
