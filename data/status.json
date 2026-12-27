@@ -23,67 +23,67 @@
   },
   "gdelt": {
     "by_category": {
-      "conflict_security": 138,
-      "culture_society": 10,
-      "economy_inequality": 27,
-      "human_rights": 60,
-      "politics_governance": 65
+      "conflict_security": 141,
+      "culture_society": 17,
+      "economy_inequality": 24,
+      "human_rights": 61,
+      "politics_governance": 57
     },
     "by_direction": {
-      "improving": 92,
-      "turning_point": 6,
-      "worsening": 202
+      "improving": 81,
+      "turning_point": 5,
+      "worsening": 214
     },
     "cadence": "daily",
     "count": 300,
     "error": null,
-    "finished_at": "2026-12-26T07:45:56Z",
+    "finished_at": "2026-12-27T07:42:57Z",
     "kind": "events",
-    "last_success": "2026-12-26T07:45:56Z",
-    "new": 286,
-    "newest": "2026-12-26T00:00:00Z",
+    "last_success": "2026-12-27T07:42:57Z",
+    "new": 273,
+    "newest": "2026-12-27T00:00:00Z",
     "ok": true,
-    "oldest": "2026-12-25T00:00:00Z",
-    "seconds": 9.0,
+    "oldest": "2026-12-26T00:00:00Z",
+    "seconds": 2.9,
     "skipped": null,
     "stats": {
       "dropped_rows": {
-        "few_articles": 3395,
-        "no_location": 333,
-        "not_root": 24930,
-        "old_event": 22,
-        "other_code": 20672
+        "few_articles": 3513,
+        "no_location": 353,
+        "not_root": 26783,
+        "old_event": 25,
+        "other_code": 19654
       },
-      "kept_rows": 2480,
+      "kept_rows": 2607,
       "slices_missing": 0,
       "slices_ok": 96
     },
-    "updated": 14,
+    "updated": 27,
     "with_coords": 300
   },
   "ifrc": {
     "by_category": {
       "conflict_security": 2,
-      "disaster_climate": 40,
+      "disaster_climate": 42,
       "human_rights": 3,
       "public_health": 4
     },
     "by_direction": {
-      "neutral": 49
+      "neutral": 51
     },
     "cadence": "daily",
-    "count": 49,
+    "count": 51,
     "error": null,
-    "finished_at": "2026-12-26T07:45:58Z",
+    "finished_at": "2026-12-27T07:42:58Z",
     "kind": "events",
-    "last_success": "2026-12-26T07:45:58Z",
-    "new": 1,
+    "last_success": "2026-12-27T07:42:58Z",
+    "new": 2,
     "newest": "2026-12-23T00:00:00Z",
     "ok": true,
     "oldest": "2026-10-28T00:00:00Z",
-    "seconds": 1.4,
+    "seconds": 1.0,
     "skipped": null,
-    "updated": 0,
+    "updated": 1,
     "with_coords": 0
   },
   "reliefweb": {
@@ -143,14 +143,14 @@
     "cadence": "daily",
     "count": 30,
     "error": null,
-    "finished_at": "2026-12-26T07:45:59Z",
+    "finished_at": "2026-12-27T07:42:59Z",
     "kind": "events",
-    "last_success": "2026-12-26T07:45:59Z",
+    "last_success": "2026-12-27T07:42:59Z",
     "new": 0,
     "newest": "2026-12-20T16:32:44Z",
     "ok": true,
     "oldest": "2026-06-24T15:23:22Z",
-    "seconds": 1.3,
+    "seconds": 0.4,
     "skipped": null,
     "updated": 0,
     "with_coords": 0
