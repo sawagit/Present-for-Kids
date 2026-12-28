@@ -101,14 +101,14 @@
     "cadence": "weekly",
     "count": 1239,
     "error": null,
-    "finished_at": "2026-12-21T10:57:10Z",
+    "finished_at": "2026-12-28T11:58:34Z",
     "kind": "indicators",
-    "last_success": "2026-12-21T10:57:10Z",
+    "last_success": "2026-12-28T11:58:34Z",
     "ok": true,
     "periods": [
       "2026"
     ],
-    "seconds": 0.8,
+    "seconds": 0.6,
     "skipped": null
   },
   "usgs": {
