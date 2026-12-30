@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:16:31Z",
+ "generated_at": "2026-12-30T01:57:35Z",
  "same_event": {
   "gdacs:EQ1577273": "usgs:us7000ty6e",
   "gdacs:EQ1577276": "usgs:us7000ty6n",
@@ -627,7 +627,8 @@
   "gdacs:EQ1584998": "usgs:us7000u96k",
   "gdacs:EQ1585024": "usgs:us7000u97g",
   "gdacs:EQ1585053": "usgs:us7000u97x",
-  "gdacs:EQ1585054": "usgs:us7000u983"
+  "gdacs:EQ1585054": "usgs:us7000u983",
+  "gdacs:EQ1585087": "usgs:us7000u99t"
  },
  "since": "2026-10-05",
  "weeks": 12,
