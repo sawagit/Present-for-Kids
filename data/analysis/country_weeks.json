@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T01:14:48Z",
+ "generated_at": "2027-01-02T07:51:26Z",
  "same_event": {
   "gdacs:EQ1577273": "usgs:us7000ty6e",
   "gdacs:EQ1577276": "usgs:us7000ty6n",
@@ -659,7 +659,9 @@
   "gdacs:EQ1585568": "usgs:us7000u9td",
   "gdacs:EQ1585572": "usgs:us7000u9t8",
   "gdacs:EQ1585577": "usgs:us7000u9tn",
-  "gdacs:EQ1585584": "usgs:us7000u9tz"
+  "gdacs:EQ1585584": "usgs:us7000u9tz",
+  "gdacs:EQ1585614": "usgs:us7000u9uc",
+  "gdacs:EQ1585615": "usgs:us7000u9ue"
  },
  "since": "2026-10-05",
  "weeks": 12,
@@ -1467,7 +1469,7 @@
 {"categories": {"disaster_climate": {"event_ids": ["usgs:us6000ueci", "usgs:us6000ud3m"], "events": 2, "improving": 0, "max_severity": "low", "sources": ["usgs"], "turning_point": 0, "worsening": 2}}, "country_iso3": "PAN", "region": "Americas", "subregion": "Central America", "total": 2, "week": "2026-W48"},
 {"categories": {"conflict_security": {"event_ids": ["gdelt:20261202-190-1e36b31e", "gdelt:20261202-190-894cc96a", "gdelt:20261202-193-1e36b31e", "gdelt:20261202-193-894cc96a"], "events": 4, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 4}, "disaster_climate": {"event_ids": ["gdacs:EQ1580592", "usgs:us6000ufdw"], "events": 2, "improving": 0, "max_severity": "low", "sources": ["gdacs", "usgs"], "turning_point": 0, "worsening": 2}}, "country_iso3": "PAN", "region": "Americas", "subregion": "Central America", "total": 6, "week": "2026-W49"},
 {"categories": {"conflict_security": {"event_ids": ["gdelt:20261223-193-1e36b31e", "gdelt:20261226-190-b660ac80"], "events": 2, "improving": 0, "max_severity": "low", "sources": ["gdelt"], "turning_point": 0, "worsening": 2}, "disaster_climate": {"event_ids": ["usgs:us7000u804"], "events": 1, "improving": 0, "max_severity": "low", "sources": ["usgs"], "turning_point": 0, "worsening": 1}, "human_rights": {"event_ids": ["gdelt:20261224-173-d83cdcd3"], "events": 1, "improving": 0, "max_severity": "low", "sources": ["gdelt"], "turning_point": 0, "worsening": 1}}, "country_iso3": "PAN", "region": "Americas", "subregion": "Central America", "total": 4, "week": "2026-W52"},
-{"categories": {"conflict_security": {"event_ids": ["gdelt:20261231-190-1e36b31e"], "events": 1, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 1}, "human_rights": {"event_ids": ["gdelt:20261231-173-1e36b31e", "gdelt:20261231-173-894cc96a"], "events": 2, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 2}}, "country_iso3": "PAN", "region": "Americas", "subregion": "Central America", "total": 3, "week": "2026-W53"},
+{"categories": {"conflict_security": {"event_ids": ["gdelt:20261231-190-1e36b31e"], "events": 1, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 1}, "disaster_climate": {"event_ids": ["usgs:us7000u9ue"], "events": 1, "improving": 0, "max_severity": "low", "sources": ["usgs"], "turning_point": 0, "worsening": 1}, "human_rights": {"event_ids": ["gdelt:20261231-173-1e36b31e", "gdelt:20261231-173-894cc96a"], "events": 2, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 2}}, "country_iso3": "PAN", "region": "Americas", "subregion": "Central America", "total": 4, "week": "2026-W53"},
 {"categories": {"disaster_climate": {"event_ids": ["gdacs:FL1104259"], "events": 1, "improving": 0, "max_severity": "low", "sources": ["gdacs"], "turning_point": 0, "worsening": 1}}, "country_iso3": "PER", "region": "Americas", "subregion": "South America", "total": 1, "week": "2026-W44"},
 {"categories": {"disaster_climate": {"event_ids": ["ifrc:8140"], "events": 1, "improving": 0, "max_severity": "medium", "sources": ["ifrc"], "turning_point": 0, "worsening": 0}}, "country_iso3": "PER", "region": "Americas", "subregion": "South America", "total": 1, "week": "2026-W45"},
 {"categories": {"conflict_security": {"event_ids": ["gdelt:20261115-190-d94681e7"], "events": 1, "improving": 0, "max_severity": "medium", "sources": ["gdelt"], "turning_point": 0, "worsening": 1}}, "country_iso3": "PER", "region": "Americas", "subregion": "South America", "total": 1, "week": "2026-W46"},
